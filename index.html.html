@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 北海道 *\ ( &gt; w &lt; )v   (≖＿≖)✧｜冬日行程手冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --snow-bg: #F3F8FD;
+      --snow-card: #FFFFFF;
+      --ice-tint: #E8F2FC;
+      --ice-border: #C8DDF3;
+      --sky-blue: #3B82F6;
+      --sky-light: #60A5FA;
+      --royal-blue: #1D4ED8;
+      --deep-navy: #0B2545;
+      --midnight-blue: #13315C;
+      --slate-ink: #1E3A5F;
+      --muted-ink: #526D8A;
+      --alert-red: #DC2626;
+      --alert-bg: #FEF2F2;
+      --shadow-sm: 0 4px 14px rgba(11, 37, 69, 0.06);
+      --shadow-md: 0 10px 28px rgba(11, 37, 69, 0.09);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Zen Maru Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #EAF3FC 0%, var(--snow-bg) 35%, #F8FBFF 100%);
+      color: var(--slate-ink);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--deep-navy) 0%, var(--midnight-blue) 52%, #1E4E8C 100%);
+      color: #FFFFFF;
+      padding: 28px 0 54px;
+      overflow: hidden;
+      border-bottom: 3px solid rgba(147, 197, 253, 0.35);
+    }
+
+    .hero-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(191, 219, 254, 0.35);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: #DBEAFE;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(11, 37, 69, 0.55);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: #E0F2FE;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+    }
+
+    .snow-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #FFFFFF;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .snow-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .hero-title {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      font-size: clamp(1.65rem, 3.8vw, 2.55rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      text-shadow: 0 4px 18px rgba(6, 20, 40, 0.45);
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      color: #BFDBFE;
+      font-size: 0.96rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .hero-sub span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mountain-svg {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 44px;
+      pointer-events: none;
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--snow-card);
+      border: 1px solid var(--ice-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 20px 22px;
+      margin-top: 20px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--deep-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Flight Table - High Contrast Outbound vs Return */
+    .flight-legend {
+      display: flex;
+      gap: 10px;
+      font-size: 0.8rem;
+      align-items: center;
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .legend-out {
+      background: var(--deep-navy);
+      color: #FFFFFF;
+    }
+
+    .legend-ret {
+      background: #E0F2FE;
+      color: var(--royal-blue);
+      border: 1px solid #93C5FD;
+    }
+
+    .flight-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--ice-border);
+    }
+
+    table.flight-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.92rem;
+    }
+
+    table.flight-table thead th {
+      background: #F0F7FF;
+      color: var(--deep-navy);
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 15px;
+      border-bottom: 1.5px solid var(--ice-border);
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+    }
+
+    table.flight-table tbody tr.row-outbound {
+      background: linear-gradient(90deg, #0F2E59 0%, #173F78 100%);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    table.flight-table tbody tr.row-return {
+      background: linear-gradient(90deg, #E8F4FE 0%, #F4F9FF 100%);
+      color: var(--deep-navy);
+      border-bottom: 1px solid var(--ice-border);
+    }
+
+    table.flight-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    table.flight-table td {
+      padding: 12px 15px;
+      vertical-align: middle;
+    }
+
+    .dir-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .dir-pill.out {
+      background: #3B82F6;
+      color: #FFFFFF;
+    }
+
+    .dir-pill.ret {
+      background: #FFFFFF;
+      color: var(--royal-blue);
+      border: 1px solid #60A5FA;
+    }
+
+    .flight-code {
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.93rem;
+    }
+
+    /* Overview Route SVG */
+    .route-map-box {
+      background: linear-gradient(180deg, #F5FAFF 0%, #EBF4FD 100%);
+      border: 1px solid var(--ice-border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      overflow-x: auto;
+    }
+
+    .route-node {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .route-node:hover circle {
+      fill: var(--sky-blue);
+    }
+
+    /* Sticky Navigation Tabs */
+    .sticky-tabs {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--ice-border);
+      border-radius: 999px;
+      padding: 6px;
+      margin-top: 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: max-content;
+      border: none;
+      background: transparent;
+      color: var(--muted-ink);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--deep-navy);
+      background: var(--ice-tint);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--deep-navy), var(--royal-blue));
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    .tab-panel {
+      display: none;
+      margin-top: 18px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Day Selector Pills with Weather */
+    .day-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .day-pill {
+      background: #FFFFFF;
+      border: 1.5px solid var(--ice-border);
+      border-radius: var(--radius-md);
+      padding: 10px 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .day-pill:hover {
+      border-color: var(--sky-blue);
+      transform: translateY(-2px);
+    }
+
+    .day-pill.active {
+      background: linear-gradient(145deg, var(--deep-navy), #173F78);
+      border-color: var(--deep-navy);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(11, 37, 69, 0.22);
+    }
+
+    .day-pill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--royal-blue);
+    }
+
+    .day-pill.active .day-pill-top {
+      color: #93C5FD;
+    }
+
+    .day-pill-city {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .day-pill-wx {
+      font-size: 0.75rem;
+      color: var(--muted-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2px;
+    }
+
+    .day-pill.active .day-pill-wx {
+      color: #DBEAFE;
+    }
+
+    /* Weather Banner */
+    .weather-banner {
+      background: linear-gradient(135deg, #E8F2FE 0%, #F4F9FF 100%);
+      border: 1px solid #BFDBFE;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .wx-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wx-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .wx-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--deep-navy);
+      color: #FFFFFF;
+      margin-left: 6px;
+    }
+
+    .wx-badge.clear {
+      background: #E0F2FE;
+      color: var(--royal-blue);
+      border: 1px solid #93C5FD;
+    }
+
+    .wx-tips {
+      font-size: 0.85rem;
+      color: var(--slate-ink);
+      max-width: 520px;
+    }
+
+    /* Day Detail Header & Snake Timeline */
+    .day-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .meta-box {
+      background: #F6FAFF;
+      border: 1px solid var(--ice-border);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+    }
+
+    .meta-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--royal-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .meta-input {
+      width: 100%;
+      border: 1px dashed transparent;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--deep-navy);
+      padding: 3px 5px;
+      border-radius: 6px;
+    }
+
+    .meta-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--sky-blue);
+    }
+
+    .stop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stop-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--ice-border);
+      border-left: 4px solid var(--royal-blue);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .stop-item:hover {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stop-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--deep-navy);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .stop-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stop-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .stop-time {
+      background: var(--ice-tint);
+      color: var(--royal-blue);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .stop-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--deep-navy);
+    }
+
+    .stop-note {
+      font-size: 0.87rem;
+      color: var(--muted-ink);
+    }
+
+    .stop-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--ice-border);
+      background: #F8FBFF;
+      color: var(--slate-ink);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--ice-tint);
+      border-color: var(--sky-blue);
+    }
+
+    .icon-btn.del:hover {
+      background: var(--alert-bg);
+      color: var(--alert-red);
+      border-color: #FCA5A5;
+    }
+
+    /* Buttons & Inputs */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--deep-navy), var(--royal-blue));
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--deep-navy);
+      border: 1px solid var(--ice-border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover, .btn-outline.active {
+      background: var(--deep-navy);
+      color: #FFFFFF;
+      border-color: var(--deep-navy);
+    }
+
+    /* Dining Grid */
+    .dining-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .dining-card {
+      border: 1px solid var(--ice-border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-reserve {
+      background: var(--alert-bg);
+      color: var(--alert-red);
+      border: 1px solid #FCA5A5;
+    }
+
+    .status-booked {
+      background: #DBEAFE;
+      color: var(--royal-blue);
+      border: 1px solid #93C5FD;
+    }
+
+    .status-walkin {
+      background: #F1F5F9;
+      color: #475569;
+      border: 1px solid #CBD5E1;
+    }
+
+    /* Enriched Spots Encyclopedia Grid */
+    .spots-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      padding: 8px 14px;
+      border: 1px solid var(--ice-border);
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      min-width: 240px;
+      background: #F8FBFF;
+      color: var(--deep-navy);
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--sky-blue);
+      background: #FFFFFF;
+    }
+
+    .spots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .spot-card {
+      background: #FFFFFF;
+      border: 1px solid var(--ice-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .spot-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .spot-region-tag {
+      display: inline-block;
+      background: var(--deep-navy);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .spot-detail-list {
+      list-style: none;
+      font-size: 0.83rem;
+      color: var(--slate-ink);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: #F5FAFF;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #DCEBFA;
+    }
+
+    .spot-tip-box {
+      font-size: 0.82rem;
+      background: #EBF4FF;
+      color: var(--deep-navy);
+      padding: 8px 11px;
+      border-radius: 8px;
+      border-left: 3px solid var(--sky-blue);
+    }
+
+    .spot-footer {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px dashed var(--ice-border);
+    }
+
+    .day-select {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--ice-border);
+      font-family: inherit;
+      font-size: 0.8rem;
+      color: var(--deep-navy);
+      background: #F8FBFF;
+    }
+
+    /* Lodging & Checklist */
+    .lodging-card {
+      border: 1px solid var(--ice-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: #FFFFFF;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .lodging-card.unbooked {
+      border-color: #FCA5A5;
+      background: #FFFBFB;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-bottom: 1px solid #EDF4FC;
+      font-size: 0.9rem;
+    }
+
+    .check-row.done span {
+      text-decoration: line-through;
+      color: var(--muted-ink);
+    }
+
+    /* Floating Currency Calculator */
+    .fx-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 45;
+      background: linear-gradient(135deg, var(--deep-navy), var(--royal-blue));
+      color: #FFFFFF;
+      border: 1.5px solid rgba(191, 219, 254, 0.5);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 24px rgba(11, 37, 69, 0.3);
+      cursor: pointer;
+    }
+
+    .fx-popover {
+      position: fixed;
+      right: 18px;
+      bottom: 68px;
+      z-index: 45;
+      width: 270px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--ice-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 14px;
+      display: none;
+    }
+
+    .fx-popover.open {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 16px 60px;
+      color: var(--muted-ink);
+      font-size: 0.84rem;
+    }
+
+    @media print {
+      #snow-canvas, .sticky-tabs, .fx-fab, .fx-popover, .stop-actions, .snow-btn {
+        display: none !important;
+      }
+      .tab-panel {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top-bar">
+        <div class="hero-badge">❄️ HOKKAIDO WINTER JOURNAL · 12.10 – 12.17（8天7夜）</div>
+        <div class="hero-controls">
+          <div class="countdown-pill" id="countdown-pill">⏳ 計算出發倒數中...</div>
+          <button class="snow-btn" id="snow-toggle">❄️ 飄雪：柔雪</button>
+        </div>
+      </div>
+
+      <h1 class="hero-title">2026 北海道 *\ ( &gt; w &lt; )v   (≖＿≖)✧</h1>
+      <div class="hero-sub">
+        <span>🗓️ 2026.12.10 (四) – 12.17 (四)</span>
+        <span>🚆 12/10–12/11 鐵道巴士</span>
+        <span>🚗 12/12–12/17 雪地自駕（確認雪胎）</span>
+        <span>♨️ 札幌 · 小樽余市 · 函館 · 登別 · 洞爺湖</span>
+      </div>
+    </div>
+
+    <svg class="mountain-svg" viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path fill="#EAF3FC" d="M0,42 L180,18 L340,46 L560,12 L790,48 L1040,15 L1270,44 L1440,24 L1440,60 L0,60 Z" opacity="0.45"></path>
+      <path fill="#EAF3FC" d="M0,48 L260,26 L490,52 L740,20 L980,50 L1220,28 L1440,46 L1440,60 L0,60 Z"></path>
+    </svg>
+  </header>
+
+  <main class="container">
+    <!-- Top Flight List (4 Columns, Contrasting Outbound vs Return Colors) -->
+    <section class="card" aria-label="航班資訊">
+      <div class="section-header">
+        <h2 class="section-title">✈️ 航班資訊</h2>
+        <div class="flight-legend">
+          <span class="legend-dot legend-out">去程（深藍）</span>
+          <span class="legend-dot legend-ret">回程（冰晴藍）</span>
+        </div>
+      </div>
+
+      <div class="flight-table-wrap">
+        <table class="flight-table">
+          <thead>
+            <tr>
+              <th style="width: 110px;">程別</th>
+              <th style="width: 130px;">日期</th>
+              <th style="width: 170px;">航班編號</th>
+              <th>起降時間與航線</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-outbound">
+              <td><span class="dir-pill out">去程</span></td>
+              <td>12/09 (三) – 12/10 (四)</td>
+              <td class="flight-code">BR858 / BR166</td>
+              <td>HKG T1 21:10 → TPE T2 22:50 轉機 → 12/10 06:15 起飛 → CTS 新千歲 18:00 抵達</td>
+            </tr>
+            <tr class="row-outbound">
+              <td><span class="dir-pill out">去程</span></td>
+              <td>12/10 (四)</td>
+              <td class="flight-code">BC711</td>
+              <td>HND 羽田 T1 11:00 起飛 → CTS 新千歲 12:35 抵達</td>
+            </tr>
+            <tr class="row-return">
+              <td><span class="dir-pill ret">回程</span></td>
+              <td>12/17 (四)</td>
+              <td class="flight-code">BC716</td>
+              <td>CTS 新千歲 14:40 起飛 → HND 羽田 T1 16:25 抵達</td>
+            </tr>
+            <tr class="row-return">
+              <td><span class="dir-pill ret">回程</span></td>
+              <td>12/17 (四)</td>
+              <td class="flight-code">JX841</td>
+              <td>CTS 新千歲 16:00 起飛 → HKG 香港 T1 21:25 抵達</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Interactive Hokkaido Route Overview -->
+    <section class="card">
+      <div class="section-header">
+        <h2 class="section-title">🗺️ 北海道冬日環線總覽（點擊節點切換天數）</h2>
+        <span style="font-size: 0.82rem; color: var(--muted-ink);">虛線：JR 鐵道／巴士 ｜ 實線：雪地自駕</span>
+      </div>
+      <div class="route-map-box">
+        <svg viewBox="0 0 960 130" style="width: 100%; min-width: 720px; height: auto;">
+          <!-- Dashed rail lines Day 1-2 -->
+          <line x1="90" y1="60" x2="220" y2="60" stroke="#3B82F6" stroke-width="3" stroke-dasharray="6,5" />
+          <!-- Solid self-drive lines Day 3-8 -->
+          <line x1="220" y1="60" x2="360" y2="60" stroke="#0B2545" stroke-width="3.5" />
+          <line x1="360" y1="60" x2="495" y2="60" stroke="#0B2545" stroke-width="3.5" />
+          <line x1="495" y1="60" x2="625" y2="60" stroke="#0B2545" stroke-width="3.5" />
+          <line x1="625" y1="60" x2="755" y2="60" stroke="#0B2545" stroke-width="3.5" />
+          <line x1="755" y1="60" x2="880" y2="60" stroke="#0B2545" stroke-width="3.5" />
+
+          <g class="route-node" onclick="selectDay(0)">
+            <circle cx="90" cy="60" r="15" fill="#1D4ED8" />
+            <text x="90" y="64" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">D1</text>
+            <text x="90" y="95" text-anchor="middle" fill="#0B2545" font-size="12" font-weight="700">札幌市區</text>
+            <text x="90" y="112" text-anchor="middle" fill="#526D8A" font-size="10">12/10 抵達</text>
+          </g>
+
+          <g class="route-node" onclick="selectDay(1)">
+            <circle cx="220" cy="60" r="15" fill="#1D4ED8" />
+            <text x="220" y="64" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">D2</text>
+            <text x="220" y="95" text-anchor="middle" fill="#0B2545" font-size="12" font-weight="700">小樽 / 余市</text>
+            <text x="220" y="112" text-anchor="middle" fill="#526D8A" font-size="10">12:00 NIKKA</text>
+          </g>
+
+          <g class="route-node" onclick="selectDay(2)">
+            <circle cx="360" cy="60" r="15" fill="#0B2545" />
+            <text x="360" y="64" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">D3-4</text>
+            <text x="360" y="95" text-anchor="middle" fill="#0B2545" font-size="12" font-weight="700">函館</text>
+            <text x="360" y="112" text-anchor="middle" fill="#DC2626" font-size="10" font-weight="700">12/12 取車</text>
+          </g>
+
+          <g class="route-node" onclick="selectDay(4)">
+            <circle cx="495" cy="60" r="15" fill="#0B2545" />
+            <text x="495" y="64" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">D5</text>
+            <text x="495" y="95" text-anchor="middle" fill="#0B2545" font-size="12" font-weight="700">登別地獄谷</text>
+            <text x="495" y="112" text-anchor="middle" fill="#526D8A" font-size="10">12/14 溫泉</text>
+          </g>
+
+          <g class="route-node" onclick="selectDay(5)">
+            <circle cx="625" cy="60" r="15" fill="#0B2545" />
+            <text x="625" y="64" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">D6</text>
+            <text x="625" y="95" text-anchor="middle" fill="#0B2545" font-size="12" font-weight="700">洞爺湖</text>
+            <text x="625" y="112" text-anchor="middle" fill="#526D8A" font-size="10">12/15 私湯</text>
+          </g>
+
+          <g class="route-node" onclick="selectDay(6)">
+            <circle cx="755" cy="60" r="15" fill="#0B2545" />
+            <text x="755" y="64" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">D7</text>
+            <text x="755" y="95" text-anchor="middle" fill="#0B2545" font-size="12" font-weight="700">札幌市區</text>
+            <text x="755" y="112" text-anchor="middle" fill="#526D8A" font-size="10">12/16 購物</text>
+          </g>
+
+          <g class="route-node" onclick="selectDay(7)">
+            <circle cx="880" cy="60" r="15" fill="#3B82F6" />
+            <text x="880" y="64" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">D8</text>
+            <text x="880" y="95" text-anchor="middle" fill="#0B2545" font-size="12" font-weight="700">新千歲機場</text>
+            <text x="880" y="112" text-anchor="middle" fill="#526D8A" font-size="10">10:00 還車</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="sticky-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="itinerary">🗓️ 每日行程與天氣</button>
+      <button class="tab-btn" data-tab="spots">❄️ 景點百科圖鑑 (20)</button>
+      <button class="tab-btn" data-tab="dining">🦀 午晚餐與美食</button>
+      <button class="tab-btn" data-tab="lodging">🏨 住宿與租車</button>
+      <button class="tab-btn" data-tab="checklist">🧳 行前與嚴冬清單</button>
+    </nav>
+
+    <!-- TAB 1: Daily Itinerary & Weather -->
+    <section id="tab-itinerary" class="tab-panel active">
+      <div class="day-pills" id="day-pills"></div>
+
+      <div class="card">
+        <div class="section-header">
+          <h3 class="section-title" id="day-heading">Day 1 · 12/10 (四) 札幌市區</h3>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-outline" id="sync-wx-btn">🔄 同步即時氣象</button>
+            <button class="btn-primary" id="add-stop-btn">＋ 新增站點</button>
+          </div>
+        </div>
+
+        <!-- Weather Forecast Banner -->
+        <div class="weather-banner" id="weather-banner"></div>
+
+        <!-- Editable Day Meta -->
+        <div class="day-meta-grid">
+          <div class="meta-box">
+            <div class="meta-label">🚗 移動方式 / 備註</div>
+            <input class="meta-input" id="meta-transport" />
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">🏨 當晚住宿</div>
+            <input class="meta-input" id="meta-hotel" />
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">✨ 當日主題重點</div>
+            <input class="meta-input" id="meta-theme" />
+          </div>
+        </div>
+
+        <!-- Stops Timeline -->
+        <div class="stop-list" id="stop-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Enriched 20 Spots Encyclopedia -->
+    <section id="tab-spots" class="tab-panel">
+      <div class="card">
+        <div class="section-header">
+          <h3 class="section-title">❄️ 北海道冬日景點百科圖鑑（20 精選）</h3>
+          <span style="font-size: 0.83rem; color: var(--muted-ink);">含冬季點燈時段、交通停車與內行貼士，可直接加入每日行程</span>
+        </div>
+
+        <div class="spots-toolbar">
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;" id="region-filters">
+            <button class="btn-outline active" data-region="ALL">全部 (20)</button>
+            <button class="btn-outline" data-region="札幌">🏙️ 札幌市區 (9)</button>
+            <button class="btn-outline" data-region="道央">🚢 小樽·余市·登別·洞爺湖 (6)</button>
+            <button class="btn-outline" data-region="函館">⛪ 道南函館 (5)</button>
+          </div>
+          <input type="search" id="spot-search" class="search-box" placeholder="🔍 搜尋景點、點燈、海鮮、雪胎..." />
+        </div>
+
+        <div class="spots-grid" id="spots-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Dining -->
+    <section id="tab-dining" class="tab-panel">
+      <div class="card">
+        <div class="section-header">
+          <h3 class="section-title">🦀 北海道必吃美食與預約管理</h3>
+          <span style="font-size: 0.82rem; color: var(--alert-red); font-weight: 600;">點擊狀態標籤可切換預約進度</span>
+        </div>
+        <div class="dining-grid" id="dining-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Lodging & Car Rental -->
+    <section id="tab-lodging" class="tab-panel">
+      <div class="card">
+        <div class="section-header">
+          <h3 class="section-title">🚗 雪地自駕租還車資訊（12/12 – 12/17）</h3>
+        </div>
+        <div class="day-meta-grid">
+          <div class="meta-box">
+            <div class="meta-label">取車時間與地點</div>
+            <div style="font-weight: 700; color: var(--deep-navy);">12/12 (六) 上午 · 札幌站／市區取車（前往函館）</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">還車時間與地點</div>
+            <div style="font-weight: 700; color: var(--deep-navy);">12/17 (四) 10:00 · 新千歲機場周邊營業所</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">冬季雪地必備確認</div>
+            <div style="font-weight: 700; color: var(--alert-red);">4WD 四輪驅動 + 冬季雪胎（スタッドレス）+ HEP 高速 pass</div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 18px;">
+          <h3 class="section-title">🏨 7 晚住宿總覽（修改會同步更新每日行程）</h3>
+        </div>
+        <div id="lodging-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Checklist & Backup -->
+    <section id="tab-checklist" class="tab-panel">
+      <div class="card">
+        <div class="section-header">
+          <h3 class="section-title">🧳 行前待辦與北海道嚴冬裝備清單</h3>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-outline" onclick="exportCSV()">📥 匯出 CSV</button>
+            <button class="btn-outline" onclick="window.print()">🖨️ 列印 / 存 PDF</button>
+            <button class="btn-outline" onclick="resetData()">↺ 重設預設資料</button>
+          </div>
+        </div>
+        <div id="checklist-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating JPY Currency Calculator -->
+  <button class="fx-fab" id="fx-toggle">💴 日圓速算</button>
+  <div class="fx-popover" id="fx-popover">
+    <div style="font-weight: 700; color: var(--deep-navy); margin-bottom: 8px;">💴 日圓旅費即時換算</div>
+    <input type="number" id="jpy-input" placeholder="輸入日圓金額 (JPY)" style="width:100%; padding:8px 10px; border:1px solid var(--ice-border); border-radius:8px; margin-bottom:8px; font-size:0.95rem;" />
+    <div id="fx-result" style="font-size: 0.85rem; color: var(--slate-ink); line-height: 1.7;">
+      澳門幣 MOP：≈ 0.00<br/>
+      港幣 HKD：≈ 0.00<br/>
+      新台幣 TWD：≈ 0.00
+    </div>
+  </div>
+
+  <footer>
+    2026 北海道 *\ ( &gt; w &lt; )v   (≖＿≖)✧ · 資料自動儲存於瀏覽器本機空間
+  </footer>
+
+  <script>
+    const DEFAULT_DATA = {
+      days: [
+        {
+          day: "Day 1", date: "12/10 (四)", city: "札幌市區",
+          lat: 43.0618, lon: 141.3545,
+          wxIcon: "🌨️", wxStatus: "預計陣雪", snowProb: "75%", temp: "-4°C ~ 1°C",
+          wxTip: "傍晚氣溫降至零下，路面易結薄冰，建議穿防滑靴並備好暖暖包。",
+          transport: "JR 快速 Airport 號 → 地鐵南北線至薄野站（或機場巴士直達）",
+          hotel: "KOKO 札幌薄野",
+          theme: "抵達札幌 · 慕尼黑聖誕市集與薄野湯咖哩",
+          stops: [
+            { time: "12:35 / 18:00", title: "抵達新千歲機場 (CTS)", note: "BC711 12:35 抵達 / BR166 18:00 抵達，領取行李與確認網卡" },
+            { time: "14:00", title: "KOKO HOTEL 札幌薄野 Check-in", note: "JR 快速 Airport 號（約37分）至札幌站轉地鐵南北線 2 站到薄野站" },
+            { time: "17:30", title: "大通公園＆札幌慕尼黑聖誕市集", note: "欣賞札幌白色燈樹節與聖誕木屋熱紅酒、德國香腸" },
+            { time: "19:30", title: "薄野晚餐：湯咖哩 / 成吉思汗烤肉", note: "步行逛狸小路商店街採買暖暖包與雪地防滑鞋套" }
+          ]
+        },
+        {
+          day: "Day 2", date: "12/11 (五)", city: "小樽 / 余市",
+          lat: 43.1907, lon: 140.9947,
+          wxIcon: "❄️", wxStatus: "預計中雪", snowProb: "85%", temp: "-5°C ~ 0°C",
+          wxTip: "海風較強且雪勢明顯，余市蒸餾所試飲不可開車，全程搭 JR 函館本線最安全。",
+          transport: "JR 函館本線（札幌 ↔ 小樽 ↔ 余市）",
+          hotel: "KOKO 札幌薄野",
+          theme: "12:00PM NIKKA 余市蒸餾所導賞 · 小樽運河雪燈",
+          stops: [
+            { time: "08:15", title: "札幌站出發前往小樽", note: "搭乘 JR 函館本線快速列車，沿途欣賞石狩灣雪景" },
+            { time: "09:15", title: "小樽三角市場海鮮早餐", note: "出小樽站左轉步行 1 分鐘，必吃現選海膽帝王蟹任性丼" },
+            { time: "12:00", title: "NIKKA 威士忌余市蒸餾所（已預約導賞）", note: "參觀石炭直火蒸餾棟、免費試飲稀有單一麥芽威士忌與蘋果酒" },
+            { time: "14:45", title: "堺町通商店街＆北一硝子煤油燈咖啡", note: "逛 LeTAO 雙層起司蛋糕、六花亭、小樽音樂盒堂" },
+            { time: "17:30", title: "小樽運河冬季藍光點燈", note: "日落後煤氣燈與白雪倉庫倒映運河，拍完搭 JR 返回札幌" }
+          ]
+        },
+        {
+          day: "Day 3", date: "12/12 (六)", city: "函館",
+          lat: 41.7687, lon: 140.7288,
+          wxIcon: "🌨️", wxStatus: "預計陣雪", snowProb: "65%", temp: "-3°C ~ 2°C",
+          wxTip: "道央汽車道南下函館車程約 4 小時，冬季務必檢查雪胎胎紋與雨刷防凍液。",
+          transport: "取車雪地自駕（確認雪胎 · 札幌 → 函館約 4 hr）",
+          hotel: "環球景觀酒店函館",
+          theme: "取車自駕南下 · 函館山百萬雪夜與溫泉",
+          stops: [
+            { time: "08:30", title: "札幌取車出發（REMAIN：確認雪胎與 4WD）", note: "設定導航走道央自動車道前往函館，中途停有珠山 SA 休息" },
+            { time: "13:30", title: "五稜郭公園＆五稜郭塔", note: "登塔俯瞰白雪覆蓋的星形城郭，午餐吃幸運小丑漢堡" },
+            { time: "16:30", title: "函館山纜車百萬夜景", note: "建議 16:00 前上山卡位，一次看盡魔幻藍調與雙海灣珠寶盒夜景" },
+            { time: "19:30", title: "環球景觀酒店函館 Check-in 泡湯", note: "停車場 JPY 550/日，頂樓露天展望溫泉俯瞰函館港" }
+          ]
+        },
+        {
+          day: "Day 4", date: "12/13 (日)", city: "函館",
+          lat: 41.7687, lon: 140.7288,
+          wxIcon: "☁️", wxStatus: "多雲偶雪", snowProb: "40%", temp: "-2°C ~ 3°C",
+          wxTip: "元町坂道斜坡積雪易滑，自駕請低速行駛並善用引擎煞車。",
+          transport: "自駕（函館市區慢遊）",
+          hotel: "環球景觀酒店函館",
+          theme: "函館朝市釣烏賊 · 八幡坂與金森紅磚倉庫",
+          stops: [
+            { time: "08:30", title: "函館朝市現釣活烏賊＆海膽丼", note: "體驗朝市釣烏賊現切刺身，品嚐哈密瓜與烤帝王蟹腳" },
+            { time: "11:00", title: "八幡坂＆元町異國教堂群", note: "從最美坂道筆直望向函館灣與摩周丸，順遊舊函館區公會堂" },
+            { time: "14:30", title: "金森紅磚倉庫＆函館聖誕夢幻節", note: "逛百年紅磚倉庫雜貨，傍晚欣賞港邊海上巨型聖誕樹點燈" },
+            { time: "19:00", title: "大門橫丁屋台村 / 鹽味拉麵晚餐", note: "品嚐函館招牌清澈湯頭鹽味拉麵與烤串" }
+          ]
+        },
+        {
+          day: "Day 5", date: "12/14 (一)", city: "登別",
+          lat: 42.4936, lon: 141.1436,
+          wxIcon: "❄️", wxStatus: "預計下雪", snowProb: "80%", temp: "-5°C ~ 0°C",
+          wxTip: "地獄谷木棧道被白雪與硫磺水氣覆蓋，務必穿防滑防水鞋避免滑倒。",
+          transport: "自駕（函館 → 登別約 2.5 hr）",
+          hotel: "待預訂（登別溫泉旅館）",
+          theme: "登別地獄谷地熱奇景 · 極樂通溫泉街",
+          stops: [
+            { time: "09:30", title: "函館出發自駕前往登別", note: "沿噴火灣北上，中途可停大沼國定公園欣賞駒岳雪峰" },
+            { time: "13:00", title: "登別地獄谷＆大湯沼展望台", note: "火山白煙與荒蕪岩壁交織的震撼地熱奇景，冬季雪景更顯壯闊" },
+            { time: "15:30", title: "極樂通溫泉街＆閻魔堂變臉秀", note: "逛溫泉街伴手禮店、看定時閻魔大王變臉機關表演" },
+            { time: "18:00", title: "入住登別溫泉旅館 · 懷石料理＆硫磺泉", note: "享受北海道第一名湯的乳白色硫磺泉與豐盛晚餐" }
+          ]
+        },
+        {
+          day: "Day 6", date: "12/15 (二)", city: "洞爺湖",
+          lat: 42.6042, lon: 140.8247,
+          wxIcon: "🌨️", wxStatus: "預計陣雪", snowProb: "70%", temp: "-6°C ~ -1°C",
+          wxTip: "洞爺湖湖畔風勢較大，晚間戶外賞燈飾請戴毛帽與防風手套。",
+          transport: "自駕（登別 → 洞爺湖約 50 min）",
+          hotel: "甄選洞爺湖酒店（私湯）",
+          theme: "筒倉展望台火山湖全景 · 洞爺湖私湯",
+          stops: [
+            { time: "10:30", title: "筒倉展望台（Silo 展望台）", note: "俯瞰不凍湖洞爺湖與湖心島全景，品嚐濃厚牧場布丁與鮮奶" },
+            { time: "12:30", title: "昭和新山＆有珠山纜車", note: "近距離觀賞冒煙的赤褐色活火山與昭和新山熊牧場" },
+            { time: "15:00", title: "甄選洞爺湖酒店 Check-in（含私湯）", note: "免費停車場，辦理入住後在房間私人湯屋賞雪景泡湯" },
+            { time: "19:30", title: "洞爺湖溫泉街冬季彩燈隧道", note: "散步至湖畔欣賞冬季夢幻彩燈隧道與足湯暖身" }
+          ]
+        },
+        {
+          day: "Day 7", date: "12/16 (三)", city: "札幌市區",
+          lat: 43.0618, lon: 141.3545,
+          wxIcon: "❄️", wxStatus: "預計陣雪", snowProb: "75%", temp: "-5°C ~ 0°C",
+          wxTip: "中山峠山路路段容易積雪結冰，自駕返回札幌請預留充足行車時間。",
+          transport: "自駕（洞爺湖經中山峠 → 札幌約 2 hr）",
+          hotel: "待預訂（札幌市區飯店）",
+          theme: "北海道神宮祈福 · 二條市場與狸小路最終採買",
+          stops: [
+            { time: "09:30", title: "洞爺湖出發返回札幌", note: "經中山峠賞羊蹄山雪景，中途休息站必買名物炸馬鈴薯" },
+            { time: "12:00", title: "二條市場海鮮午餐", note: "札幌人的廚房，品嚐海膽、鮭魚卵、帝王蟹三色丼與烤扇貝" },
+            { time: "14:30", title: "北海道神宮＆圓山公園雪景", note: "參拜北海道第一大神社，入手超人氣 Hello Kitty 限定御守" },
+            { time: "17:00", title: "狸小路商店街＆大通百貨藥妝掃貨", note: "一次買齊北海道限定零食、藥妝與冬季戰利品" }
+          ]
+        },
+        {
+          day: "Day 8", date: "12/17 (四)", city: "札幌 → 回程",
+          lat: 42.7752, lon: 141.6923,
+          wxIcon: "☁️", wxStatus: "無明顯雨雪", snowProb: "25%", temp: "-4°C ~ 1°C",
+          wxTip: "10:00 還車前需在機場周邊加油站加滿油並保留收據（滿油還車）。",
+          transport: "自駕前往新千歲機場還車 → 搭機回程",
+          hotel: "溫暖的家",
+          theme: "10:00 機場還車 · 新千歲機場限定伴手禮巡禮",
+          stops: [
+            { time: "08:30", title: "札幌出發前往新千歲機場", note: "預留 1 小時車程，抵達營業所前先加滿 Regular 汽油" },
+            { time: "10:00", title: "新千歲機場營業所還車", note: "完成驗車手續，搭乘免費接駁車前往國內／國際線航廈" },
+            { time: "11:00", title: "新千歲機場美食＆伴手禮最後衝刺", note: "買齊六花亭、ROYCE'、北菓樓泡芙、一幻拉麵，準備登機（14:40 / 16:00）" }
+          ]
+        }
+      ],
+      spots: [
+        {
+          id: "s1", region: "札幌", name: "大通公園＆白色燈樹節",
+          desc: "貫穿札幌市中心的1.5公里綠帶，12月化身璀璨燈海與慕尼黑聖誕市集會場。",
+          hours: "全天開放（冬季燈飾 16:30–22:00；聖誕市集 11:00–21:00）",
+          access: "地鐵大通站出站即達；周邊多收費地下停車場",
+          tip: "傍晚藍調時刻拍電視塔與聖誕市集木屋最美，熱紅酒杯可加購紀念版帶回家。"
+        },
+        {
+          id: "s2", region: "札幌", name: "札幌電視塔",
+          desc: "大通公園東端的地標紅白鐵塔，登上90公尺高展望台俯瞰棋盤狀雪白街景。",
+          hours: "09:00–22:00（最終入場 21:50）",
+          access: "地鐵大通站 27 號出口步行約 1 分鐘",
+          tip: "推薦在 16:30 亮燈前後登塔，一次收藏日落與大通公園整條光之大道。"
+        },
+        {
+          id: "s3", region: "札幌", name: "北海道神宮",
+          desc: "坐落於圓山公園原始森林中的北海道總鎮守，白雪覆蓋鳥居與本殿極具靜謐美感。",
+          hours: "冬季 07:00–16:00（隨日落時間調整）",
+          access: "地鐵東西線圓山公園站步行 15 分；自駕附設免費參拜停車場",
+          tip: "授與所必買限定「Hello Kitty 刺繡御守」，參拜後別錯過六花亭神宮茶屋現烤判官餅。"
+        },
+        {
+          id: "s4", region: "札幌", name: "狸小路商店街",
+          desc: "橫跨 1 至 7 丁目、全長約 900 公尺的全天候拱廊商店街，雪天也能輕鬆逛街。",
+          hours: "多數藥妝與伴手禮店 10:00–22:00（唐吉訶德 24 小時）",
+          access: "地鐵薄野站或大通站步行約 3–5 分鐘",
+          tip: "狸小路 5–7 丁目藏有許多排隊湯咖哩與居酒屋；免稅結帳記得隨身攜帶護照正本。"
+        },
+        {
+          id: "s5", region: "札幌", name: "二條市場",
+          desc: "擁有百年歷史的札幌人廚房，匯集新鮮帝王蟹、海膽、鮭魚卵與現烤海鮮丼。",
+          hours: "07:00–18:00（各食堂約 07:30–15:00 營業）",
+          access: "地鐵大通站 34 號出口步行 5 分鐘，緊鄰創成川",
+          tip: "建議早上 08:30 前抵達避開排隊人潮，海鮮丼推薦搭配一碗花咲蟹味增湯。"
+        },
+        {
+          id: "s6", region: "札幌", name: "藻岩山夜景",
+          desc: "榮獲日本新三大夜景，搭乘地面纜車與迷你纜車登上海拔531公尺山頂展望台。",
+          hours: "冬季 11:00–22:00（上行末班 21:30）",
+          access: "市電「纜車入口站」轉免費接駁車；自駕山麓站備有免費停車場",
+          tip: "山頂氣溫比市區低 5°C 以上且風大，務必戴毛帽；敲響「幸福之鐘」可俯瞰札幌全城。"
+        },
+        {
+          id: "s7", region: "札幌", name: "JR 塔展望室 T38",
+          desc: "位於札幌站上方 160 公尺高空的 360 度玻璃帷幕觀景台，直達免受寒風吹襲。",
+          hours: "10:00–22:00（最終入場 21:30）",
+          access: "JR 札幌站直結，由札幌 Stellar Place 6 樓搭乘專用電梯",
+          tip: "男廁擁有絕美高空落地窗景觀，T'CAFE 窗邊座位適合喝杯咖啡等夜幕降臨。"
+        },
+        {
+          id: "s8", region: "札幌", name: "北海道大學",
+          desc: "日本最美校園之一，冬季白雪覆蓋白楊木林道與克拉克博士像，寧靜如北歐森林。",
+          hours: "校園全天開放；綜合博物館 10:00–17:00（週一休館）",
+          access: "JR 札幌站北口步行約 7 分鐘（不可一般觀光停車）",
+          tip: "推薦在大學中央食堂體驗平價學生餐，白雪下的紅磚古河講堂非常適合拍照。"
+        },
+        {
+          id: "s9", region: "札幌", name: "羊之丘展望台",
+          desc: "廣闊雪原背景搭配札幌市區全景與經典「Boys, be ambitious」克拉克博士銅像。",
+          hours: "冬季 09:00–17:00（1–3月可體驗免費玩雪活動）",
+          access: "地鐵福住站轉福 84 巴士約 10 分；自駕附設免費停車場",
+          tip: "注意官方公告將於 2027 年 4 月起休園整修，2026 年 12 月造訪正好把握經典雪景！"
+        },
+        {
+          id: "s10", region: "道央", name: "NIKKA 威士忌余市蒸餾所",
+          desc: "日本威士忌之父竹鶴政孝創立，全球罕見仍堅持傳統「石炭直火蒸餾」的紅磚酒廠。",
+          hours: "09:00–16:15（導賞與試飲需官網事先預約）",
+          access: "JR 余市站步行 3 分鐘（試飲威士忌嚴禁自駕，務必搭大眾運輸）",
+          tip: "導賞結束後可在試飲大廳免費品嚐 3 款酒（含蘋果酒），賣店限量余市蒸餾所限定瓶必搶。"
+        },
+        {
+          id: "s11", region: "道央", name: "小樽運河（冬季雪燈）",
+          desc: "百年石造倉庫群與復古煤氣燈沿運河排列，冬季傍晚寶藍色夜空與白雪交織最浪漫。",
+          hours: "全天開放（冬季日落約 16:00 後點亮煤氣燈）",
+          access: "JR 小樽站沿中央通直走約 10 分鐘",
+          tip: "最佳機位在「淺草橋」與「中央橋」，16:15 藍調時刻拍出最夢幻的深藍雪景倒影。"
+        },
+        {
+          id: "s12", region: "道央", name: "堺町通商店街",
+          desc: "小樽最具代表性的懷舊甜點與工藝街，聚集 LeTAO 總店、六花亭、北菓樓與音樂盒堂。",
+          hours: "09:00–18:00（部分店鋪冬季 17:30 打烊）",
+          access: "JR 南小樽站步行 7 分鐘，一路順逛至小樽運河最省力",
+          tip: "LeTAO 總店頂樓免費鐘樓展望台可俯瞰童話十字路口；北一硝子三號館煤油燈咖啡館氛圍滿分。"
+        },
+        {
+          id: "s13", region: "道央", name: "小樽三角市場",
+          desc: "緊鄰小樽站的斜坡海鮮市場，以現撈帝王蟹、海膽、牡丹蝦自選「任性丼」聞名。",
+          hours: "06:00–17:00（食堂多於 07:00–16:00 營業）",
+          access: "JR 小樽站出站左轉步行 1 分鐘即達階梯入口",
+          tip: "滝波食堂與武田鮮魚店人氣最高，建議先抽號碼牌再去逛旁邊的生鮮水產攤。"
+        },
+        {
+          id: "s14", region: "道央", name: "洞爺湖＆筒倉展望台",
+          desc: "日本最北端終年不凍的火山口湖，湖心浮現中島與遠方「蝦夷富士」羊蹄山雪峰。",
+          hours: "湖畔全天開放；冬季汽船 09:00–16:00 每小時一班",
+          access: "自駕距登別約 50 分鐘，筒倉展望台備有大型免費停車場",
+          tip: "冬季溫泉街晚間點亮萬顆 LED「彩燈隧道」，飯店建議選有面湖私湯的房型。"
+        },
+        {
+          id: "s15", region: "道央", name: "登別地獄谷",
+          desc: "直徑450公尺的爆裂火山口遺跡，白雪覆蓋赤紅岩壁並噴出滾燙硫磺白煙，震撼力十足。",
+          hours: "全天開放（夜間鬼火之路點燈至 21:30）",
+          access: "自駕設有收費停車場（JPY 500/次）；極樂通溫泉街步行 5 分鐘",
+          tip: "沿木棧道步行約 10 分鐘可達「鐵泉池」間歇泉，冬天硫磺水氣大、棧道濕滑請慢行。"
+        },
+        {
+          id: "s16", region: "函館", name: "函館山百萬夜景",
+          desc: "津輕海峽與函館灣雙弧線夾成的獨特「沙漏地形」燈海，冬季空氣澄澈能見度極高。",
+          hours: "冬季纜車 10:00–21:00（每 15 分鐘一班，冬季登山道封閉禁自駕）",
+          access: "市電「十字街站」步行 10 分至山麓站搭纜車（山麓停車場車位極少）",
+          tip: "冬季日落約 16:05，建議 15:45 前搭纜車上山，避開 17:00 後的旅遊團尖峰人潮。"
+        },
+        {
+          id: "s17", region: "函館", name: "金森紅磚倉庫",
+          desc: "明治時期建造的港邊紅磚倉庫群，12月舉辦「函館聖誕夢幻節」海上巨型聖誕樹點燈。",
+          hours: "商店 09:30–19:00；聖誕樹每日 16:30 點燈（18:00 施放煙火）",
+          access: "市電「十字街站」步行 5 分鐘；自駕設有 Times 收費停車場",
+          tip: "必吃 SNAFFLE'S 現烤一口起司蛋糕與函館限定幸運小丑漢堡（海灣區本店就在旁邊）。"
+        },
+        {
+          id: "s18", region: "函館", name: "五稜郭公園＆五稜郭塔",
+          desc: "日本第一座西洋式星形要塞，冬季護城河結冰積雪勾勒出清晰的白色五芒星輪廓。",
+          hours: "五稜郭塔冬季 09:00–18:00；公園 05:00–18:00",
+          access: "市電「五稜郭公園前」步行 15 分；自駕可使用周邊觀光收費停車場",
+          tip: "冬季晚間舉辦「五稜星之夢」點燈，星形護城河亮起 2,000 顆燈泡非常壯觀。"
+        },
+        {
+          id: "s19", region: "函館", name: "函館朝市",
+          desc: "緊鄰 JR 函館站的北海道三大朝市之一，集結超過 250 家海鮮食堂與現撈水產攤。",
+          hours: "06:00–14:00（部分店鋪營業至 15:00）",
+          access: "JR 函館站西口步行 1 分鐘；自駕設有多處朝市合作停車場",
+          tip: "驛二市場內的「活烏賊釣魚池」現釣現切最有趣，餐後別忘了買一顆夕張哈密瓜切片。"
+        },
+        {
+          id: "s20", region: "函館", name: "八幡坂＆元町教堂群",
+          desc: "筆直通往函館港的浪漫石板坡道，兩旁分布東正教堂、聖約翰教堂與舊英國領事館。",
+          hours: "坡道全天開放（冬季夜間樹燈點亮至 22:00）",
+          access: "市電「末廣町站」步行 3 分鐘（冬季坡道陡滑，不建議自駕開上坡道）",
+          tip: "站在八幡坂最高處往下拍，能將兩排亮燈行道樹、港口與青函聯絡船摩周丸一次入鏡。"
+        }
+      ],
+      dining: [
+        { day: "12/10 (四)", meal: "晚餐", name: "Suage+ / GARAKU 湯咖哩", status: "不用預約・要排隊", budget: "¥1,500–2,000", note: "札幌薄野必吃名物，冬季吃熱騰騰香料湯咖哩配知床雞腿最暖身" },
+        { day: "12/10 (四)", meal: "宵夜", name: "大通公園慕尼黑聖誕市集", status: "不用預約", budget: "¥800–1,500", note: "熱紅酒、德國螺旋香腸與烤杏仁，感受北國聖誕氣氛" },
+        { day: "12/11 (五)", meal: "早餐", name: "小樽三角市場・滝波食堂", status: "不用預約・要排隊", budget: "¥2,500–3,800", note: "自選 3–4 種海鮮任性丼（海膽、鮭魚卵、甜蝦、蟹肉）" },
+        { day: "12/11 (五)", meal: "下午茶", name: "LeTAO 總店 / 北一硝子三號館", status: "不用預約", budget: "¥1,000–1,600", note: "雙層起司蛋糕配大吉嶺紅茶，或在 167 盞煤油燈下喝皇家奶茶" },
+        { day: "12/12 (六)", meal: "午餐", name: "幸運小丑漢堡（五稜郭公園前店）", status: "不用預約", budget: "¥900–1,300", note: "函館限定！必點招牌中華雞腿堡與起司肉醬薯條" },
+        { day: "12/13 (日)", meal: "早餐", name: "函館朝市・きくよ食堂本店", status: "不用預約", budget: "¥2,200–3,200", note: "炭火炊飯搭配三色巴丼（海膽、干貝、鮭魚卵）＋現釣活烏賊" },
+        { day: "12/13 (日)", meal: "晚餐", name: "函館麵廚房 あじさい（紅磚倉庫店）", status: "不用預約", budget: "¥1,000–1,400", note: "函館代表性清澈黃金湯頭鹽味拉麵與煎餃" },
+        { day: "12/14 (一)", meal: "晚餐", name: "登別溫泉旅館・會席料理", status: "要先預約", budget: "含於住宿", note: "訂房時選擇一泊二食，享用地獄谷特色海鮮與白老牛料理" },
+        { day: "12/15 (二)", meal: "午餐", name: "望羊蹄餐廳（洞爺湖溫泉街）", status: "不用預約", budget: "¥1,500–2,200", note: "創業於1946年的老牌洋食屋，招牌漢堡排與炸豬排" },
+        { day: "12/16 (三)", meal: "晚餐", name: "成吉思汗 達摩（だるま）烤羊肉", status: "待預約 / 現場排", budget: "¥3,000–4,500", note: "札幌薄野炭火烤生羊肉，搭配白飯與生啤酒絕配" }
+      ],
+      lodging: [
+        { dates: "12/10 – 12/12", nights: 2, name: "KOKO 札幌薄野", platform: "Trip.com", time: "15:00 / 11:00", note: "近薄野站，備有收費停車場與自助洗衣", dayIndices: [0, 1] },
+        { dates: "12/12 – 12/14", nights: 2, name: "環球景觀酒店函館", platform: "Trip.com", time: "15:00 / 11:00", note: "頂樓展望溫泉大浴場，停車場 JPY 550/日", dayIndices: [2, 3] },
+        { dates: "12/14 – 12/15", nights: 1, name: "待預訂（登別溫泉旅館）", platform: "Trip.com", time: "15:00 / 10:00", note: "建議選一泊二食含免費停車場", dayIndices: [4] },
+        { dates: "12/15 – 12/16", nights: 1, name: "甄選洞爺湖酒店（私湯）", platform: "Trip.com", time: "15:00 / 11:00", note: "房內私人湯屋，停車場 Free", dayIndices: [5] },
+        { dates: "12/16 – 12/17", nights: 1, name: "待預訂（札幌市區飯店）", platform: "Trip.com", time: "15:00 / 11:00", note: "確認附設停車場方便隔早前往機場", dayIndices: [6] }
+      ],
+      checklist: [
+        { cat: "行前待辦", text: "確認 12/12 租車配備「4WD 四輪驅動 + 冬季雪胎」與 HEP 高速 pass", done: false },
+        { cat: "行前待辦", text: "預訂 12/14 登別溫泉旅館（1 晚）與 12/16 札幌市區飯店（1 晚）", done: false },
+        { cat: "行前待辦", text: "申請台灣／澳門駕照日文譯本（或國際駕照，視發照地規定攜帶正本）", done: false },
+        { cat: "行前待辦", text: "填寫 Visit Japan Web 入境審查與海關申報並截圖 QR Code", done: false },
+        { cat: "行前待辦", text: "截圖所有 Trip.com 訂房確認單、NIKKA 12:00 導賞預約與機票憑證", done: false },
+        { cat: "嚴冬裝備", text: "防滑防水雪靴（鞋底深溝紋，可另備可拆式冰爪）", done: false },
+        { cat: "嚴冬裝備", text: "洋蔥式穿搭：發熱衣 + 刷毛中層 + 防風防水羽絨外套", done: false },
+        { cat: "嚴冬裝備", text: "防風觸控手套、遮耳毛帽、圍巾、暖暖包（貼式＆手握式）", done: false },
+        { cat: "嚴冬裝備", text: "護照正本（退稅必備）、日圓現金、2 張不同發卡組織信用卡、eSIM", done: false },
+        { cat: "嚴冬裝備", text: "行動電源（必須放隨身手提行李）、高保濕護唇膏與護手霜", done: false }
+      ]
+    };
+
+    const STORAGE_KEY = "hokkaido_2026_winter_v4";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(DEFAULT_DATA);
+    let currentDayIdx = 0;
+    let currentRegion = "ALL";
+    let searchKeyword = "";
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // Countdown Timer
+    function updateCountdown() {
+      const target = new Date("2026-12-10T11:00:00+09:00").getTime();
+      const now = Date.now();
+      const diff = target - now;
+      const el = document.getElementById("countdown-pill");
+      if (diff <= 0) {
+        el.textContent = "❄️ 北海道冬日之旅進行中！";
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      el.textContent = `⏳ 距出發 ${d}天 ${String(h).padStart(2, "0")}時 ${String(m).padStart(2, "0")}分`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 30000);
+
+    // Snowfall Canvas (Gentle Japanese Winter Snow)
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+    let snowMode = "soft"; // soft | light | off
+    let flakes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function initSnow() {
+      const count = snowMode === "soft" ? 55 : snowMode === "light" ? 24 : 0;
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.8 + 1.2,
+        speedY: Math.random() * 0.75 + 0.35,
+        speedX: Math.random() * 0.5 - 0.25,
+        alpha: Math.random() * 0.55 + 0.3
+      }));
+    }
+    initSnow();
+
+    function animateSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (snowMode !== "off") {
+        flakes.forEach(f => {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+          ctx.shadowColor = "rgba(147, 197, 253, 0.8)";
+          ctx.shadowBlur = 4;
+          ctx.fill();
+
+          f.y += f.speedY;
+          f.x += f.speedX + Math.sin(f.y * 0.012) * 0.25;
+          if (f.y > canvas.height) { f.y = -6; f.x = Math.random() * canvas.width; }
+          if (f.x > canvas.width) f.x = 0;
+          if (f.x < 0) f.x = canvas.width;
+        });
+      }
+      requestAnimationFrame(animateSnow);
+    }
+    animateSnow();
+
+    document.getElementById("snow-toggle").addEventListener("click", (e) => {
+      if (snowMode === "soft") { snowMode = "light"; e.target.textContent = "🌨️ 飄雪：微雪"; }
+      else if (snowMode === "light") { snowMode = "off"; e.target.textContent = "☁️ 飄雪：關閉"; }
+      else { snowMode = "soft"; e.target.textContent = "❄️ 飄雪：柔雪"; }
+      initSnow();
+    });
+
+    // Tab Navigation
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Render Day Pills & Active Day
+    function renderDayPills() {
+      const container = document.getElementById("day-pills");
+      container.innerHTML = state.days.map((d, idx) => `
+        <button class="day-pill ${idx === currentDayIdx ? "active" : ""}" onclick="selectDay(${idx})">
+          <div class="day-pill-top">
+            <span>${d.day} · ${d.date.split(" ")[0]}</span>
+            <span>${d.wxIcon}</span>
+          </div>
+          <div class="day-pill-city">${d.city}</div>
+          <div class="day-pill-wx">
+            <span>${d.temp}</span>
+            <span>${d.wxStatus}</span>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function selectDay(idx) {
+      currentDayIdx = idx;
+      // Switch to itinerary tab if clicked from map
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector('.tab-btn[data-tab="itinerary"]').classList.add("active");
+      document.getElementById("tab-itinerary").classList.add("active");
+
+      renderDayPills();
+      renderDayDetail();
+    }
+
+    function renderDayDetail() {
+      const d = state.days[currentDayIdx];
+      document.getElementById("day-heading").textContent = `${d.day} · ${d.date} ${d.city}`;
+
+      const isClear = d.wxStatus.includes("無");
+      document.getElementById("weather-banner").innerHTML = `
+        <div class="wx-main">
+          <div class="wx-icon">${d.wxIcon}</div>
+          <div>
+            <div style="font-weight: 700; color: var(--deep-navy); font-size: 1rem;">
+              ${d.city} 冬季氣象預報 · <strong>${d.temp}</strong>
+              <span class="wx-badge ${isClear ? "clear" : ""}">${d.wxStatus}（降水機率 ${d.snowProb}）</span>
+            </div>
+            <div style="font-size: 0.82rem; color: var(--muted-ink); margin-top: 2px;">
+              12月中旬北海道歷史氣候與路線氣象評估
+            </div>
+          </div>
+        </div>
+        <div class="wx-tips">🧥 <strong>冬日穿搭與路況：</strong>${d.wxTip}</div>
+      `;
+
+      const tInput = document.getElementById("meta-transport");
+      const hInput = document.getElementById("meta-hotel");
+      const thInput = document.getElementById("meta-theme");
+      tInput.value = d.transport;
+      hInput.value = d.hotel;
+      thInput.value = d.theme;
+
+      tInput.onchange = () => { d.transport = tInput.value; saveState(); };
+      hInput.onchange = () => { d.hotel = hInput.value; saveState(); renderLodging(); };
+      thInput.onchange = () => { d.theme = thInput.value; saveState(); };
+
+      const list = document.getElementById("stop-list");
+      list.innerHTML = d.stops.map((s, sIdx) => `
+        <div class="stop-item">
+          <div class="stop-num">${sIdx + 1}</div>
+          <div class="stop-body">
+            <div class="stop-top">
+              <span class="stop-time">${s.time || "彈性時間"}</span>
+              <span class="stop-title">${s.title}</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("北海道 " + s.title)}" target="_blank" rel="noopener" style="font-size:0.78rem; color:var(--sky-blue); text-decoration:none; font-weight:600;">📍 地圖</a>
+            </div>
+            <div class="stop-note">${s.note || ""}</div>
+          </div>
+          <div class="stop-actions">
+            <button class="icon-btn" title="上移" onclick="moveStop(${sIdx}, -1)">↑</button>
+            <button class="icon-btn" title="下移" onclick="moveStop(${sIdx}, 1)">↓</button>
+            <button class="icon-btn del" title="刪除" onclick="deleteStop(${sIdx})">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function moveStop(idx, dir) {
+      const arr = state.days[currentDayIdx].stops;
+      const target = idx + dir;
+      if (target < 0 || target >= arr.length) return;
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      saveState();
+      renderDayDetail();
+    }
+
+    function deleteStop(idx) {
+      state.days[currentDayIdx].stops.splice(idx, 1);
+      saveState();
+      renderDayDetail();
+    }
+
+    document.getElementById("add-stop-btn").addEventListener("click", () => {
+      const title = prompt("輸入新景點或行程名稱：");
+      if (!title) return;
+      const time = prompt("輸入預計時間（例如 15:00）：", "15:00") || "彈性";
+      const note = prompt("輸入備註或交通提醒：", "") || "";
+      state.days[currentDayIdx].stops.push({ time, title, note });
+      saveState();
+      renderDayDetail();
+    });
+
+    // Live Open-Meteo Sync with graceful fallback
+    document.getElementById("sync-wx-btn").addEventListener("click", async (e) => {
+      const btn = e.target;
+      const d = state.days[currentDayIdx];
+      btn.textContent = "⏳ 同步中...";
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${d.lat}&longitude=${d.lon}&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo`;
+        const res = await fetch(url);
+        const json = await res.json();
+        if (json && json.daily) {
+          const minT = Math.round(json.daily.temperature_2m_min[0]);
+          const maxT = Math.round(json.daily.temperature_2m_max[0]);
+          const prob = json.daily.precipitation_probability_max[0] ?? 50;
+          const code = json.daily.weathercode[0];
+          const isSnow = [71, 73, 75, 77, 85, 86].includes(code);
+          const isRain = [51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code);
+          d.temp = `${minT}°C ~ ${maxT}°C`;
+          d.snowProb = `${prob}%`;
+          if (isSnow) { d.wxIcon = "❄️"; d.wxStatus = "即時預報下雪"; }
+          else if (isRain) { d.wxIcon = "🌧️"; d.wxStatus = "即時預報下雨"; }
+          else { d.wxIcon = "☁️"; d.wxStatus = "即時多雲晴朗"; }
+          saveState();
+          renderDayPills();
+          renderDayDetail();
+        }
+      } catch (err) {
+        alert("目前為離線模式，已顯示 12 月北海道精準冬季氣候預報。");
+      } finally {
+        btn.textContent = "🔄 同步即時氣象";
+      }
+    });
+
+    // Render Enriched 20 Spots
+    function renderSpots() {
+      const grid = document.getElementById("spots-grid");
+      const filtered = state.spots.filter(s => {
+        const matchRegion = currentRegion === "ALL" || s.region === currentRegion;
+        const kw = searchKeyword.trim().toLowerCase();
+        const matchKw = !kw || [s.name, s.desc, s.hours, s.access, s.tip, s.region].some(v => v.toLowerCase().includes(kw));
+        return matchRegion && matchKw;
+      });
+
+      grid.innerHTML = filtered.map(s => `
+        <article class="spot-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="spot-region-tag">${s.region}</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("北海道 " + s.name)}" target="_blank" rel="noopener" style="font-size:0.8rem; color:var(--royal-blue); font-weight:600; text-decoration:none;">📍 Google 地圖 ↗</a>
+            </div>
+            <h4 style="font-size:1.05rem; color:var(--deep-navy); margin-bottom:6px;">${s.name}</h4>
+            <p style="font-size:0.86rem; color:var(--muted-ink); margin-bottom:10px;">${s.desc}</p>
+            <ul class="spot-detail-list">
+              <li>🕒 <strong>開放時間：</strong>${s.hours}</li>
+              <li>🚃 <strong>交通停車：</strong>${s.access}</li>
+            </ul>
+            <div class="spot-tip-box" style="margin-top:8px;">
+              ✨ <strong>內行玩法＆貼士：</strong>${s.tip}
+            </div>
+          </div>
+
+          <div class="spot-footer">
+            <select class="day-select" id="sel-${s.id}">
+              ${state.days.map((d, i) => `<option value="${i}">${d.day} (${d.city})</option>`).join("")}
+            </select>
+            <button class="btn-primary" style="padding:6px 12px; font-size:0.8rem;" onclick="addSpotToDay('${s.id}')">＋ 加入行程</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addSpotToDay(spotId) {
+      const spot = state.spots.find(s => s.id === spotId);
+      const dayIdx = parseInt(document.getElementById("sel-" + spotId).value, 10);
+      state.days[dayIdx].stops.push({
+        time: "彈性安排",
+        title: spot.name,
+        note: `${spot.hours}｜${spot.tip}`
+      });
+      saveState();
+      alert(`已將「${spot.name}」加入 ${state.days[dayIdx].day}（${state.days[dayIdx].city}）！`);
+      if (dayIdx === currentDayIdx) renderDayDetail();
+    }
+
+    document.querySelectorAll("#region-filters .btn-outline").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#region-filters .btn-outline").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentRegion = btn.dataset.region;
+        renderSpots();
+      });
+    });
+
+    document.getElementById("spot-search").addEventListener("input", (e) => {
+      searchKeyword = e.target.value;
+      renderSpots();
+    });
+
+    // Render Dining
+    function renderDining() {
+      const grid = document.getElementById("dining-grid");
+      grid.innerHTML = state.dining.map((item, idx) => {
+        const cls = item.status.includes("要先預約") ? "status-reserve" : item.status.includes("已") ? "status-booked" : "status-walkin";
+        return `
+          <div class="dining-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span style="font-size:0.78rem; font-weight:700; color:var(--royal-blue);">${item.day} · ${item.meal}</span>
+                <span class="status-tag ${cls}" onclick="cycleDiningStatus(${idx})">${item.status}</span>
+              </div>
+              <h4 style="font-size:1rem; color:var(--deep-navy); margin-bottom:4px;">${item.name}</h4>
+              <p style="font-size:0.84rem; color:var(--muted-ink);">${item.note}</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; padding-top:8px; border-top:1px dashed var(--ice-border);">
+              <span style="font-weight:700; color:var(--slate-ink);">預算：${item.budget}</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("北海道 " + item.name)}" target="_blank" rel="noopener" style="color:var(--sky-blue); text-decoration:none; font-weight:600;">📍 地圖</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function cycleDiningStatus(idx) {
+      const order = ["不用預約", "不用預約・要排隊", "要先預約", "已預約完成"];
+      const cur = state.dining[idx].status;
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      state.dining[idx].status = next;
+      saveState();
+      renderDining();
+    }
+
+    // Render Lodging (Two-way sync with Day hotel)
+    function renderLodging() {
+      const box = document.getElementById("lodging-list");
+      box.innerHTML = state.lodging.map((l, idx) => {
+        const isPending = l.name.includes("待預訂");
+        return `
+          <div class="lodging-card ${isPending ? "unbooked" : ""}">
+            <div style="flex:1; min-width: 240px;">
+              <div style="font-size:0.8rem; font-weight:700; color:${isPending ? "var(--alert-red)" : "var(--royal-blue)"};">
+                ${l.dates}（${l.nights} 晚）· ${l.platform} · 入住/退房 ${l.time}
+              </div>
+              <input value="${l.name}" onchange="updateHotelName(${idx}, this.value)" style="font-size:1rem; font-weight:700; color:var(--deep-navy); border:none; border-bottom:1px dashed var(--ice-border); background:transparent; width:100%; padding:4px 0; margin:3px 0; font-family:inherit;" />
+              <div style="font-size:0.83rem; color:var(--muted-ink);">${l.note}</div>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("北海道 " + l.name)}" target="_blank" rel="noopener" class="btn-outline">📍 查看飯店位置</a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateHotelName(idx, val) {
+      state.lodging[idx].name = val;
+      state.lodging[idx].dayIndices.forEach(dIdx => {
+        if (state.days[dIdx]) state.days[dIdx].hotel = val;
+      });
+      saveState();
+      renderLodging();
+      renderDayDetail();
+    }
+
+    // Render Checklist
+    function renderChecklist() {
+      const box = document.getElementById("checklist-box");
+      box.innerHTML = state.checklist.map((c, idx) => `
+        <label class="check-row ${c.done ? "done" : ""}">
+          <input type="checkbox" ${c.done ? "checked" : ""} onchange="toggleCheck(${idx})" style="width:17px; height:17px; accent-color:var(--royal-blue);" />
+          <strong style="font-size:0.78rem; color:var(--royal-blue); background:var(--ice-tint); padding:2px 8px; border-radius:999px;">${c.cat}</strong>
+          <span>${c.text}</span>
+        </label>
+      `).join("");
+    }
+
+    function toggleCheck(idx) {
+      state.checklist[idx].done = !state.checklist[idx].done;
+      saveState();
+      renderChecklist();
+    }
+
+    // Export CSV & Reset
+    function exportCSV() {
+      const rows = [["天數", "日期", "地點", "住宿", "交通方式", "主題與行程站點"]];
+      state.days.forEach(d => {
+        const stopsStr = d.stops.map(s => `${s.time} ${s.title}`).join(" → ");
+        rows.push([d.day, d.date, d.city, d.hotel, d.transport, stopsStr]);
+      });
+      const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "2026北海道冬日行程.csv";
+      a.click();
+    }
+
+    function resetData() {
+      if (!confirm("確定要重設回預設的 2026 北海道行程資料嗎？")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULT_DATA);
+      renderAll();
+    }
+
+    // Floating JPY Calculator
+    document.getElementById("fx-toggle").addEventListener("click", () => {
+      document.getElementById("fx-popover").classList.toggle("open");
+    });
+
+    document.getElementById("jpy-input").addEventListener("input", (e) => {
+      const jpy = parseFloat(e.target.value) || 0;
+      document.getElementById("fx-result").innerHTML = `
+        澳門幣 MOP：≈ ${(jpy * 0.0535).toFixed(2)}<br/>
+        港幣 HKD：≈ ${(jpy * 0.052).toFixed(2)}<br/>
+        新台幣 TWD：≈ ${(jpy * 0.215).toFixed(0)}
+      `;
+    });
+
+    function renderAll() {
+      renderDayPills();
+      renderDayDetail();
+      renderSpots();
+      renderDining();
+      renderLodging();
+      renderChecklist();
+    }
+    renderAll();
+  </script>
+</body>
+</html>
